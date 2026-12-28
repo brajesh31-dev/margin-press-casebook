@@ -40,6 +40,51 @@ class Page(HTMLParser):
 def hashes(directory):
     return {p.relative_to(directory).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.rglob('*') if p.is_file()}
 
+SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
+
+def verify_svg_markup(raw, label):
+    root=ElementTree.fromstring(raw)
+    require(root.tag=='{'+SVG_NAMESPACE+'}svg','SVG root namespace invalid: '+label)
+    # The only URL literal permitted is the exact standard SVG namespace.
+    # Compare complete parsed URL components, not a partial host regex.
+    for url in re.findall(r"""https?://[^\s"'<>]+""",raw,re.I):
+        parsed=urlparse(url)
+        require(url==SVG_NAMESPACE and parsed.scheme=='http' and parsed.hostname=='www.w3.org'
+                and parsed.path=='/2000/svg' and parsed.netloc=='www.w3.org'
+                and not parsed.query and not parsed.fragment,
+                'Unexpected external SVG reference: '+label)
+    for el in root.iter():
+        tag=el.tag.rsplit('}',1)[-1].lower()
+        require(tag not in {'image','script','foreignobject'},'Unexpected embedded SVG content: '+label)
+        for attr,value in el.attrib.items():
+            key=attr.rsplit('}',1)[-1].lower()
+            # Only local fragment references such as url(#drop) are allowed.
+            if key in {'href','src'}:
+                require(re.fullmatch(r'#[A-Za-z_][A-Za-z0-9_.-]*',value),'Unexpected SVG href/src: '+label)
+            require(not key.startswith('on'),'Unexpected SVG event handler: '+label)
+            for reference in re.findall(r'url\(\s*([^)]*?)\s*\)',value,re.I):
+                require(re.fullmatch(r'#[A-Za-z_][A-Za-z0-9_.-]*',reference),'Unexpected SVG paint reference: '+label)
+
+def verify_svg_regressions():
+    verify_svg_markup('<svg xmlns="'+SVG_NAMESPACE+'"><rect filter="url(#shadow)"/></svg>','standard namespace and local paint')
+    bad_urls=[
+        'http://wwwXw3Xorg/2000/svg',
+        'http://www.w3.org.evil.invalid/2000/svg',
+        'http://www.w3.org/2000/svg/extra',
+        'http://www.w3.org/2000/svg?other=1',
+        'http://www.w3.org@elsewhere.invalid/2000/svg',
+        'https://www.w3.org/2000/svg',
+    ]
+    cases=['<svg xmlns="'+SVG_NAMESPACE+'"><g data-reference="'+url+'"/></svg>' for url in bad_urls]
+    cases+=['<svg xmlns="'+SVG_NAMESPACE+'"><image href="#local"/></svg>',
+            '<svg xmlns="'+SVG_NAMESPACE+'"><g style="fill:url(//example.invalid/paint)"/></svg>',
+            '<svg xmlns="'+SVG_NAMESPACE+'"><g onclick="noop()"/></svg>']
+    for case in cases:
+        try:verify_svg_markup(case,'negative security regression')
+        except AssertionError:continue
+        raise AssertionError('Rejected SVG fixture unexpectedly passed')
+    print(f'PASS {len(cases)} exact SVG namespace/reference security regressions.')
+
 def verify(site):
     data=json.loads((ROOT/'src/content.json').read_text());base=urlparse(data['base_url'])
     pages=sorted(site.rglob('*.html'));expected=6+len(data['projects'])+len(data['notes'])+1
@@ -90,10 +135,9 @@ def verify(site):
     require(set(actual)==set(canonicals) and len(actual)==len(canonicals),'Sitemap differs from canonical routes')
     require(data['base_url']+'sitemap.xml' in (site/'robots.txt').read_text(),'Robots sitemap mismatch')
     svgs=sorted((site/'assets').glob('*.svg'))
+    verify_svg_regressions()
     for p in svgs:
-        root=ElementTree.parse(p).getroot();require(root.tag.endswith('svg'),'SVG invalid')
-        raw=p.read_text()
-        require(not re.search(r'<(?:image|script|foreignObject)\b|https?://(?!www.w3.org/2000/svg)',raw,re.I),'Unexpected external/embedded art '+p.name)
+        verify_svg_markup(p.read_text(),p.name)
     require(len(svgs)==1+sum(len(p['stages']) for p in data['projects']),'Unexpected vector art count')
     app=(site/'assets/app.js').read_text()
     require(not re.search(r'\b(fetch|XMLHttpRequest|sendBeacon|AudioContext|WebSocket|window\.open|eval)\s*\(',app),'Unapproved network/runtime behavior')
