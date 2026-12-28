@@ -4,7 +4,7 @@
 
 ![Morrow Editions — original fictional graphic design sample](src/assets/morrow-editions-edition.svg)
 
-> **Preview status:** Local candidate, not yet publicly deployed. The generated site and static verifier are available now. Hosted browser verification is a release prerequisite. The sample editor, projects, clients, dates and graphics are fictional; replace them with your own accurate content before launch.
+> **Live preview:** [Margin Press Casebook](https://brajesh31-dev.github.io/margin-press-casebook/) is an original GitHub Pages portfolio template. The initial 13 canonical pages are live and byte-verified. Archive release requires successful exact-commit hosted checks and security review. The sample editor, projects, clients, dates and graphics are fictional; replace them with your own accurate content before launch.
 
 ## Contents
 
@@ -139,9 +139,9 @@ There is no npm package publication or registry workflow.
 
 The current local static verification passed: 14 HTML routes, 13 canonical sitemap URLs, 267 local links/resources, 61 page-unique ID declarations, 37 image references, 13 original SVGs and 12 stage tab/panel pairs. Two independent generated trees matched the committed `site/` output byte-for-byte. The real `app.js` also passed a synthetic DOM interaction test for category and search intersection, reset, stage keyboard/deep-link state, mobile menu, theme switching, local-only brief preview, validation and clear. The loopback HTTP preview independently served all 32 generated files byte-for-byte. This is not a real-browser result.
 
-The actual browser checker is provided, with 84 planned route × viewport × motion checks (14 routes × 930/390/320 px × motion/reduced motion) and separate interactive scenarios for filter intersection and reset, every case stage, mobile navigation, local brief preview, theme persistence and missing routes. It fails if any unapproved external request or download occurs.
+The actual browser checker is provided, with 84 actual hosted route × viewport × motion checks (14 routes × 930/390/320 px × motion/reduced motion) and separate interactive scenarios for filter intersection and reset, every case stage, mobile navigation, local brief preview, theme persistence and missing routes. It fails if any unapproved external request or download occurs.
 
-**Local limitation:** the Chromium launcher exists in the development environment, but its binary is absent. Playwright's installed module likewise has no browser executable. No installation workaround was attempted. Browser and visual verification remain pending a hosted check; this is not a claim of finished browser validation.
+**Local limitation:** the Chromium launcher exists in the development environment, but its binary is absent. Playwright's installed module likewise has no browser executable. No installation workaround was attempted. The [initial hosted Pages and browser gate](https://github.com/brajesh31-dev/margin-press-casebook/actions/runs/52205242867) passed the 84 real browser combinations and interactive checks on commit `5e0531b6ac2ed87277b46e0053c4889dd976f358`; actual production HTTP 200 and byte equality were verified for all 13 canonical routes, the sitemap and robots. A desktop visual inspection confirmed the editorial hero and original project imagery. The initial successful CodeQL analysis exposed four test-tool security findings; the fixes use structured CDP arguments and exact SVG namespace parsing with nine negative regression fixtures. The corrected tooling must pass fresh hosted checks and show zero unresolved alerts before the source ZIP release. No local browser pass is claimed.
 
 ## Repository map
 
