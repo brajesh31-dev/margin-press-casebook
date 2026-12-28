@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.log
+release-dist/
+screenshots/
+.DS_Store
