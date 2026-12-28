@@ -1,0 +1,205 @@
+{
+  "brand": "Margin Press",
+  "descriptor": "Editorial process journal / Issue 01",
+  "base_url": "https://brajesh31-dev.github.io/margin-press-casebook/",
+  "tagline": "Four fictional projects, twelve decisions, and a journal of the work in between.",
+  "intro": "Margin Press Casebook is a fictional editorial process journal and reusable design portfolio. Browse complete cases, study the visual decisions and record your own process with an honest, documented approach.",
+  "copyright_year": 2026,
+  "projects": [
+    {
+      "slug": "morrow-editions",
+      "number": "01",
+      "title": "Morrow Editions",
+      "category": "Identity",
+      "discipline": "Editorial identity / Print system",
+      "year": "2026",
+      "description": "A small publishing house for books worth keeping.",
+      "brief": "A fictional independent publisher needs a recognisable system for titles across essays, fiction and visual culture. Each cover should feel individual without losing its connection to the collection.",
+      "approach": "We treated the cover as a measured field instead of a decorative surface. A single offset square, a restrained typographic hierarchy and a two-ink palette make every new title part of the family. The catalogue, spine and promotional pieces share the same alignment rules.",
+      "outcome": "The concept includes a cover grammar, catalogue sample and reusable title-page grid. The work is speculative, so no sales, readership or production metrics are claimed.",
+      "credits": "Fictional brief, original lettering and geometric illustrations created for this template.",
+      "palette": [
+        "#b4af99",
+        "#d8d0bc",
+        "#232820",
+        "#bc4b35"
+      ],
+      "stages": [
+        {
+          "key": "field",
+          "title": "The field",
+          "subtitle": "01 / Find the system",
+          "note": "The first study removes image decoration and explores how a square, a headline and a margin can carry an entire collection."
+        },
+        {
+          "key": "rules",
+          "title": "The rules",
+          "subtitle": "02 / Build the grammar",
+          "note": "A small set of reusable positions lets the same composition flex from a long essay title to a compact collection label."
+        },
+        {
+          "key": "edition",
+          "title": "The edition",
+          "subtitle": "03 / See it applied",
+          "note": "The final concept connects the book cover, spine and a small promotional sheet through a deliberate rhythm of ink and unprinted space."
+        }
+      ]
+    },
+    {
+      "slug": "vela-fieldwork",
+      "number": "02",
+      "title": "Vela Fieldwork",
+      "category": "Digital",
+      "discipline": "Product interface / Information design",
+      "year": "2026",
+      "description": "An interface for gathering small observations.",
+      "brief": "A fictional field journal should help a small research team classify decorative samples and review their internal notes. The interface is a design study, not an actual navigation or scientific instrument.",
+      "approach": "The strongest organising principle is the index card: label, category and note all remain visible before opening a detail. We separated the colour used for classification from the colour used to indicate interaction. A restrained grid and a single clear primary action reduce competing signals.",
+      "outcome": "The deliverables are an interface concept, a set of sample cards and a visual data hierarchy. No real observations or measured product performance are represented.",
+      "credits": "Fictional interface, original display diagrams and sample data created for this template.",
+      "palette": [
+        "#a9beb5",
+        "#e7e5d5",
+        "#173c37",
+        "#dcaa57"
+      ],
+      "stages": [
+        {
+          "key": "inventory",
+          "title": "The inventory",
+          "subtitle": "01 / Organise the material",
+          "note": "The starting point is a small inventory of abstract sample shapes. Grouping establishes how the visual system will handle repeated records."
+        },
+        {
+          "key": "hierarchy",
+          "title": "The hierarchy",
+          "subtitle": "02 / Decide what matters",
+          "note": "The second study places classification, review state and the editable notes into a consistent interface hierarchy."
+        },
+        {
+          "key": "interface",
+          "title": "The interface",
+          "subtitle": "03 / Make it useful",
+          "note": "The final visual shows a fictional desktop and mobile inventory. The example is intentionally local, and does not claim to process real field measurements."
+        }
+      ]
+    },
+    {
+      "slug": "common-hour",
+      "number": "03",
+      "title": "Common Hour",
+      "category": "Campaign",
+      "discipline": "Campaign language / Signage",
+      "year": "2025",
+      "description": "A public-facing visual system for a fictional community programme.",
+      "brief": "A fictional neighbourhood arts programme wants a clear, friendly way to distinguish its workshops and reading sessions. The concept must work as a large notice or a small programme card.",
+      "approach": "A two-colour typographic system borrows from the simple rhythm of a public noticeboard, but keeps a generous margin so that every headline is readable. A wide circle marks the gathering, while the same registration dot repeats on small print pieces.",
+      "outcome": "The concept delivers posters, programme panels and a flexible headline treatment. Dates are illustrative and are not invitations to real events.",
+      "credits": "Original geometric poster artwork and fictional programme copy.",
+      "palette": [
+        "#dd804c",
+        "#f3d8a8",
+        "#38251e",
+        "#f3e8d4"
+      ],
+      "stages": [
+        {
+          "key": "mark",
+          "title": "The mark",
+          "subtitle": "01 / Find the gesture",
+          "note": "A circle and a short line make an informal visual signal that can repeat at any size without requiring a complex symbol."
+        },
+        {
+          "key": "language",
+          "title": "The language",
+          "subtitle": "02 / Set the rhythm",
+          "note": "A flexible headline area and a consistent registration dot keep the different fictional programme types visibly related."
+        },
+        {
+          "key": "programme",
+          "title": "The programme",
+          "subtitle": "03 / Apply the system",
+          "note": "The final poster and small programme card demonstrate the layout at two scales. All programme information is illustrative."
+        }
+      ]
+    },
+    {
+      "slug": "loom-house",
+      "number": "04",
+      "title": "Loom House",
+      "category": "Identity",
+      "discipline": "Material identity / Art direction",
+      "year": "2025",
+      "description": "A quiet visual language for a fictional material archive.",
+      "brief": "A fictional textile archive needs an identity that celebrates weave and repeat while allowing the individual samples to remain the most important thing.",
+      "approach": "We developed a set of short, intersecting strokes that can become a mark, a border or a printed field. Repetition is carefully controlled, with a spare type system and distinct sample labels rather than ornamental complexity.",
+      "outcome": "An original set of sample cards, a material archive label and a publication cover form the final concept. No claim is made about a real textile producer or a production process.",
+      "credits": "Fictional brief and original abstract woven patterns authored for this demonstration.",
+      "palette": [
+        "#a5a3a8",
+        "#e8e0d9",
+        "#373347",
+        "#ba7b66"
+      ],
+      "stages": [
+        {
+          "key": "threads",
+          "title": "The threads",
+          "subtitle": "01 / Study the material",
+          "note": "The earliest visual studies reduce the image of woven cloth to a pair of intersecting strokes and a quiet grid."
+        },
+        {
+          "key": "repeat",
+          "title": "The repeat",
+          "subtitle": "02 / Vary the rhythm",
+          "note": "Different scales and spacing give the same pattern several registers without adding new decorative motifs."
+        },
+        {
+          "key": "archive",
+          "title": "The archive",
+          "subtitle": "03 / Present the material",
+          "note": "The concept finishes with a compact archive label and a publication cover. The graphic texture is entirely illustrative."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "slug": "show-the-decision",
+      "title": "Show the decision, not every version",
+      "category": "Practice",
+      "date": "2026-08-12",
+      "summary": "A practical way of editing a process story without pretending it followed a straight line.",
+      "paragraphs": [
+        "A useful case study is not a diary of every file. Its job is to show the reader what changed, and why the change mattered. Begin with the original uncertainty, then identify the two or three decisions that made the work more useful.",
+        "Place a small note beside each image rather than writing a separate essay about the entire process. A brief observation can be read while looking at the thing it describes. This is the purpose of Margin Press’s stage filmstrip.",
+        "When a result is not measured, do not reach for a convenient number. Name the actual output, the remaining question, and the next step. A thoughtful unfinished sentence is preferable to a made-up success metric."
+      ]
+    },
+    {
+      "slug": "a-margin-is-a-tool",
+      "title": "A margin is a tool",
+      "category": "Design",
+      "date": "2026-09-03",
+      "summary": "Why useful empty space should be an explicit part of the system.",
+      "paragraphs": [
+        "A margin separates a thought from its frame. It gives a reader a place to pause, and a designer a constraint that keeps a page from being filled simply because room remains.",
+        "In a responsive project, the margin changes with the amount of space available. It should keep the reading experience stable rather than preserving a desktop measurement on a narrow screen.",
+        "Write the rule down. Establish a comfortable text measure, decide where images may bleed, and choose which labels live outside the content. When the next project arrives, those small decisions become a useful starting point."
+      ]
+    },
+    {
+      "slug": "portfolio-as-index",
+      "title": "A portfolio is also an index",
+      "category": "Build",
+      "date": "2026-10-01",
+      "summary": "How an ordinary work list can make ambitious case studies easier to discover.",
+      "paragraphs": [
+        "A visitor often arrives with a specific question: does this designer understand identity, interfaces or editorial systems? A portfolio should make that question easy to answer without asking them to read every case.",
+        "Use plain categories and descriptive titles, and keep the full set visible when no filter is active. Search works best when the same title and description are used everywhere.",
+        "The site remains useful when a project is removed or added. A stable URL, a concise summary, and a visible empty state are not dramatic interactions, but they protect the experience from confusion."
+      ]
+    }
+  ],
+  "edition_name": "Margin Press Casebook"
+}
