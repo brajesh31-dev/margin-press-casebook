@@ -35,7 +35,26 @@ const browser=spawn(chrome,['--headless','--disable-gpu','--no-first-run','--no-
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ws,id=0;const pending=new Map(),errors=[],external=[],badResponses=[],downloads=[];
 const request=(method,params={})=>new Promise((resolve,reject)=>{const serial=++id;const timer=setTimeout(()=>{pending.delete(serial);reject(Error('CDP timeout '+method))},20000);pending.set(serial,{resolve,reject,timer});ws.send(JSON.stringify({id:serial,method,params}))});
+// Runtime.evaluate is used only by fixed, authored expressions. Values such
+// as DOM selectors, input text and route names are never interpolated into
+// executable code: CDP passes them as structured call arguments.
 const evaluate=async expression=>{const r=await request('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value};
+const operations=Object.freeze({
+  ready:'function(pathname){return document.readyState==="complete"&&location.pathname===pathname}',
+  clickPoint:'function(selector){const el=document.querySelector(selector);if(!el||el.hidden)throw Error("Missing visible click target");el.scrollIntoView({block:"center",behavior:"instant"});const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}',
+  enter:'function(selector,value){const el=document.querySelector(selector);if(!el)throw Error("Missing input target");el.value=value;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))}'
+});
+async function invoke(operation,...values){
+  assert.ok(Object.hasOwn(operations,operation),'Unknown fixed browser operation');
+  const global=await request('Runtime.evaluate',{expression:'globalThis'});
+  const objectId=global.result.objectId;
+  assert.ok(objectId,'Browser global object unavailable');
+  try{
+    const r=await request('Runtime.callFunctionOn',{objectId,functionDeclaration:operations[operation],arguments:values.map(value=>({value})),awaitPromise:true,returnByValue:true});
+    if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);
+    return r.result.value;
+  }finally{await request('Runtime.releaseObject',{objectId})}
+}
 const wait=async(fn,message)=>{for(let n=0;n<100;n++){if(await fn())return;await sleep(40)}throw Error(message)};
 async function viewport(width,reduced){
   await request('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
@@ -44,15 +63,15 @@ async function viewport(width,reduced){
 async function navigate(path){
   await request('Page.navigate',{url:base+path});
   const pathname=new URL(base+path).pathname;
-  await wait(async()=>await evaluate('document.readyState==="complete"&&location.pathname==='+JSON.stringify(pathname)), 'Page load timeout: '+path);
+  await wait(async()=>await invoke('ready',pathname), 'Page load timeout: '+path);
 }
 async function click(selector){
-  const pt=await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el||el.hidden)throw Error('Missing visible click target');el.scrollIntoView({block:'center',behavior:'instant'});const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+  const pt=await invoke('clickPoint',selector);
   await request('Input.dispatchMouseEvent',{type:'mousePressed',x:pt.x,y:pt.y,button:'left',buttons:1,clickCount:1});
   await request('Input.dispatchMouseEvent',{type:'mouseReleased',x:pt.x,y:pt.y,button:'left',buttons:0,clickCount:1});
 }
 async function enter(selector,value){
-  await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});el.value=${JSON.stringify(value)};el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+  await invoke('enter',selector,value);
 }
 async function key(key,code=key){
   await request('Input.dispatchKeyEvent',{type:'rawKeyDown',key,code});
