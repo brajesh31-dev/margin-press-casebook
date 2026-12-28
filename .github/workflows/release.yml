@@ -1,0 +1,85 @@
+name: Attach verified Margin Press template release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact current main commit (40 hex)
+        required: true
+        type: string
+      version:
+        description: New version tag such as v0.1.0
+        required: true
+        type: string
+      attach:
+        description: Attach the new immutable ZIP release after exact checks
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: margin-press-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && inputs.expected_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Require exact successful Pages and CodeQL gates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          RELEASE_TAG: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ && "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$EXPECTED_SHA&status=success&per_page=10" --jq '.workflow_runs[] | select(.conclusion=="success" and .name=="Verify and deploy Margin Press Pages") | .id' | grep -Eq '^[0-9]+$'
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/codeql.yml/runs?head_sha=$EXPECTED_SHA&status=success&per_page=10" --jq '.workflow_runs[] | select(.conclusion=="success" and .name=="Margin Press CodeQL analysis") | .id' | grep -Eq '^[0-9]+$'
+          python3 tools/verify.py --deterministic
+          node tools/interaction-model-check.mjs
+          python3 tools/preview-check.py
+          python3 tools/package-release.py --output "$RUNNER_TEMP/margin-press-release-check"
+          (cd "$RUNNER_TEMP/margin-press-release-check" && sha256sum --check SHA256SUMS)
+  attach:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && inputs.attach && inputs.expected_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Recheck exact SHA and attach only a new version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          RELEASE_TAG: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ && "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$EXPECTED_SHA&status=success&per_page=10" --jq '.workflow_runs[] | select(.conclusion=="success" and .name=="Verify and deploy Margin Press Pages") | .id' | grep -Eq '^[0-9]+$'
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/codeql.yml/runs?head_sha=$EXPECTED_SHA&status=success&per_page=10" --jq '.workflow_runs[] | select(.conclusion=="success" and .name=="Margin Press CodeQL analysis") | .id' | grep -Eq '^[0-9]+$'
+          if gh release view "$RELEASE_TAG" > /dev/null 2>"$RUNNER_TEMP/release-check.err"; then exit 1; fi
+          grep -Eq 'release not found|HTTP 404' "$RUNNER_TEMP/release-check.err"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" >/dev/null 2>"$RUNNER_TEMP/tag-check.err"; then exit 1; fi
+          grep -q 'HTTP 404' "$RUNNER_TEMP/tag-check.err"
+          python3 tools/package-release.py --output "$RUNNER_TEMP/margin-press-release"
+          (cd "$RUNNER_TEMP/margin-press-release" && sha256sum --check SHA256SUMS)
+          gh release create "$RELEASE_TAG" "$RUNNER_TEMP/margin-press-release/margin-press-casebook.zip" "$RUNNER_TEMP/margin-press-release/SHA256SUMS" "$RUNNER_TEMP/margin-press-release/manifest.json" --target "$EXPECTED_SHA" --title "Margin Press Casebook $RELEASE_TAG" --notes "Verified original static portfolio template source, documentation and built site. This release is a GitHub archive only, not a Framer remix or npm package."
