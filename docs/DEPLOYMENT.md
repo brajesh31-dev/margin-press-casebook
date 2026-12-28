@@ -14,7 +14,7 @@ python3 tools/verify.py --deterministic
 
 Commit the authored source and matching generated `site/`. Enable GitHub Pages with GitHub Actions as the publishing source. The provided Pages workflow builds, verifies and runs actual browser tests, then uses a separate deployment job with Pages and identity-token permissions. No deployment should occur if the browser gate fails.
 
-No public deployment is claimed in this local candidate. A verified production URL is available only after the actual Pages run succeeds.
+The [live production preview](https://brajesh31-dev.github.io/margin-press-casebook/) passed the initial [Pages gate](https://github.com/brajesh31-dev/margin-press-casebook/actions/runs/52205242867). All 13 canonical routes, the sitemap and robots returned HTTP 200 and matched the generated files byte for byte. For a new release, independently check the exact current SHA, Pages and security gates.
 
 ## Metadata
 
