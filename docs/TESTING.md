@@ -35,7 +35,7 @@ The matrix:
 
 ### Current local status
 
-The installed launcher points to a missing Chromium binary. The Playwright module also reports all browser executables absent. No installer or workaround was attempted. Static checks and browser test syntax passed; actual browser execution is pending hosted verification. Do not claim an interactive screenshot or browser pass until that succeeds.
+The installed launcher points to a missing Chromium binary. The Playwright module also reports all browser executables absent. No installer or workaround was attempted. Static and browser test syntax passed. The initial [hosted Pages gate](https://github.com/brajesh31-dev/margin-press-casebook/actions/runs/52205242867) passed 84 real browser route/viewport/motion combinations, the interactive scenarios, actual deployment and the production route byte checks. Initial CodeQL scanning exposed four findings in the test tooling. The local repair removes dynamically interpolated executable selectors/values in favor of fixed CDP function declarations with structured arguments, and verifies SVG namespace URLs by exact parsing; nine negative fixtures passed. Fresh hosted verification and a zero-open-findings security review are required before releasing the corrected archive.
 
 ## Troubleshooting
 
