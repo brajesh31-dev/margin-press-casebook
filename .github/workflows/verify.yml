@@ -1,0 +1,25 @@
+name: Static template verification
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - run: |
+          python3 tools/make-art.py
+          python3 tools/build.py
+          python3 tools/verify.py --deterministic
+          node tools/interaction-model-check.mjs
+          python3 tools/preview-check.py
+          git diff --exit-code -- src/assets site
