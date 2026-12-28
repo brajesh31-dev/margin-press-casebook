@@ -1,0 +1,28 @@
+name: Template defect
+description: Report a reproducible issue with a page or interaction.
+title: "[Bug]: "
+body:
+  - type: input
+    id: route
+    attributes:
+      label: Route and release/commit
+      placeholder: work/morrow-editions/ at v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser, viewport, motion preference and theme
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps, expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted screenshot or console output
+      description: Do not include private contact or client data.
