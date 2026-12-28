@@ -1,0 +1,20 @@
+name: Template improvement
+description: Propose a useful change to the reusable template.
+title: "[Enhancement]: "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: User goal and current limitation
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Desired behavior and accessibility considerations
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: Asset provenance and licensing (if relevant)
