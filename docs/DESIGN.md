@@ -53,4 +53,4 @@ Avoid artificial motion on every element. Let the art and the editorial rhythm d
 5. Keep project titles and notes concise enough to remain readable at every viewport.
 6. Check actual keyboard and reduced-motion behavior after adding any animation.
 
-No visual screenshot pass is claimed for the local candidate: its browser executable is unavailable. Hosted verification and a human visual review should precede public launch.
+The [live homepage](https://brajesh31-dev.github.io/margin-press-casebook/) was visually inspected at a desktop viewport after the initial Pages deployment. Hosted browser tests passed image decode and overflow across 930, 390, and 320 CSS pixels with both motion preferences. A human review of content, contrast, zoom, mobile behavior and project-specific artwork remains recommended before a commercial launch.
